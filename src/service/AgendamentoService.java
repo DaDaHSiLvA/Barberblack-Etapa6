@@ -2,6 +2,7 @@ package service;
 
 import java.util.List;
 import model.Agendamento;
+import model.Servico;
 import repository.IAgendamentoRepository;
 
 public class AgendamentoService {
@@ -31,6 +32,23 @@ public class AgendamentoService {
 
     public List<Agendamento> buscarTodosAgendamentos() {
         return repository.listarTodos();
+    }
+
+    public double calcularValorTotalServicos(List<Servico> servicos, boolean clienteFidelidade) {
+        if (servicos == null || servicos.isEmpty()) {
+            return 0.0;
+        }
+        double total = 0.0;
+        for (Servico s : servicos) {
+            if (s != null && s.getPreco() > 0) {
+                total += s.getPreco();
+            }
+        }
+        // Aplica 10% de desconto para clientes do plano fidelidade
+        if (clienteFidelidade) {
+            total = total * 0.90;
+        }
+        return total;
     }
 
     private void validarDadosObrigatorios(Agendamento agendamento) {
